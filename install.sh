@@ -1,39 +1,55 @@
-#!/usr/bin/sh
+#!/bin/sh
 
-. .tools/myfunctions
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+DOTFILES_DIR=$SCRIPT_DIR
+HOME_DIR=${HOME:?HOME is not set}
+MYFUNCTIONS="$DOTFILES_DIR/.tools/myfunctions"
 
-readonly HOME_DIR=$HOME
-readonly DOTFILES_DIR="$HOME_DIR/dotfiles"
-readonly BUNDLE_DIR="$DOTFILES_DIR/.vim/bundle"
-readonly NEOBUNDLE_DIR="$BUNDLE_DIR/neobundle.vim"
+if [ ! -f "$MYFUNCTIONS" ]; then
+	echo "Cannot find $MYFUNCTIONS" >&2
+	exit 1
+fi
+. "$MYFUNCTIONS"
 
-# dotfilesへのシンボリックリンクを貼る
-for file in `find $DOTFILES_DIR -maxdepth 1 -name '.*' -printf '%f\n'` ; do
-	if [ $file != ".git" ]; then
-		make_link=0
-		if [ -e $HOME_DIR/$file -a ! -L $HOME_DIR/$file ]; then
-			make_link=1
-			confirm "Replace $HOME_DIR/$file to symbolic link?"
-			if [ $? = 0 ]; then
-				rm -rf $HOME_DIR/$file
-				make_link=0
-			fi
-		fi
-		if [ $make_link = 0 ]; then
-			ln -vnsf $DOTFILES_DIR/$file $HOME_DIR/$file
-		fi
+# Create a symbolic link. Existing links are replaced; other files and
+# directories are replaced only after confirmation.
+link_file() {
+	src=$1
+	dst=$2
+	if [ -L "$dst" ]; then
+		ln -vnsf "$src" "$dst"
+	elif [ -e "$dst" ]; then
+		confirm "Replace $dst to symbolic link?" || return 0
+		rm -rf "$dst"
+		ln -vnsf "$src" "$dst"
+	else
+		mkdir -p "$(dirname -- "$dst")"
+		ln -vnsf "$src" "$dst"
 	fi
+}
+
+# Link top-level dotfiles (excluding git metadata and .config).
+for src in "$DOTFILES_DIR"/.[!.]* "$DOTFILES_DIR"/..?*; do
+	[ -e "$src" ] || [ -L "$src" ] || continue
+	file=${src##*/}
+	case "$file" in
+		.git|.gitignore|.gitmodules|.gitattributes|.config) continue ;;
+	esac
+	link_file "$src" "$HOME_DIR/$file"
 done
 
-# NeoBundleが無かったらインストール
-# if [ ! -e $NEOBUNDLE_DIR ]; then
-# 	echo ''
-# 	echo 'Clone NeoBundle.'
-# 
-# 	# NeoBundle用のディレクトリの作成
-# 	mkdir -p $BUNDLE_DIR
-# 	git clone https://github.com/Shougo/neobundle.vim "$NEOBUNDLE_DIR"
-# 	echo 'Done.'
-# 	bash $DOTFILES_DIR/neoinstall.sh
-# fi
-
+# Link entries under .config (e.g. nvim) without replacing ~/.config itself.
+if [ -d "$DOTFILES_DIR/.config" ]; then
+	if [ ! -e "$HOME_DIR/.config" ]; then
+		mkdir -p "$HOME_DIR/.config"
+	fi
+	if [ -d "$HOME_DIR/.config" ] && [ ! -L "$HOME_DIR/.config" ]; then
+		for src in "$DOTFILES_DIR"/.config/.[!.]* "$DOTFILES_DIR"/.config/..?* "$DOTFILES_DIR"/.config/*; do
+			[ -e "$src" ] || [ -L "$src" ] || continue
+			file=${src##*/}
+			link_file "$src" "$HOME_DIR/.config/$file"
+		done
+	else
+		echo "Skipping $HOME_DIR/.config entries (it is a symlink)."
+	fi
+fi

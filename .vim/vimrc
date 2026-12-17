@@ -6,7 +6,7 @@ endif
 
 let s:current_dir = fnamemodify(expand('<sfile>'), ':h')
 function! s:source_conf(path) abort "{{{
-  execute 'source' fnameescape(s:current_dir . '/' . a:path)
+  execute 'source' fnameescape(s:current_dir . '/conf.d/' . a:path)
 endfunction "}}}
 
 

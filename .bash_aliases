@@ -22,8 +22,8 @@ alias vialias="vim $HOME/.bash_aliases"
 alias vibash="vim $HOME/.bashrc"
 alias vibashp="vim $HOME/.bash_profile"
 #alias vivim="vim $HOME/.vimrc"
-alias vivim="vim $HOME/.vim/conf.d"
-alias vineo="vim $HOME/.vim/conf.d/00-neobundle.vim"
+alias vivim="vim $HOME/.vim/vimrc"
+alias videin="vim $HOME/.vim/conf.d/dein.conf.vim"
 alias vfiler="vim +VimFiler"
 
 # git aliases

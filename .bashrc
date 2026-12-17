@@ -99,10 +99,10 @@ ulimit -c 0
 stty stop undef
 
 # golang version manager
-export GVM_DIR="/home/hungcat/.gvm"
+export GVM_DIR="$HOME/.gvm"
 [[ -s "$GVM_DIR/scripts/gvm" ]] && source "$GVM_DIR/scripts/gvm"
 
 # node version manager
-export NVM_DIR="/home/hungcat/.nvm"
+export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"  # This loads nvm
 

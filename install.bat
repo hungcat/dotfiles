@@ -17,6 +17,8 @@ for /F %%f in ('dir /B ".?*"') do (
     rem;
   ) else if "%%f" equ ".gitmodules" (
     rem;
+  ) else if "%%f" equ ".gitattributes" (
+    rem;
   ) else (
     echo %0: symlink %USERPROFILE%\%%f -^> %PWD%%%f
     if exist %PWD%%%f\ (

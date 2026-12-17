@@ -1,2 +1,2 @@
-execute 'source' fnamemodify(expand('<sfile>'), ':h').'/conf.d/gvimrc'
+execute 'source' fnamemodify(expand('<sfile>'), ':h').'/gvimrc'
 

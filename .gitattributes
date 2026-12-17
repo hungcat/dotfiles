@@ -1,0 +1,8 @@
+*.bat text eol=crlf
+*.sh text eol=lf
+.tools/myfunctions text eol=lf
+.tools/astow text eol=lf
+.tools/makefile text eol=lf
+.bashrc text eol=lf
+.bash_profile text eol=lf
+.bash_aliases text eol=lf

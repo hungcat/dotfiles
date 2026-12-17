@@ -1,14 +1,14 @@
 
 
+[[plugins]]
+repo = 'Shougo/denite.nvim'
+on_cmd = 'Denite'
+
 
 [[plugins]]
 repo = 'Shougo/unite.vim'
 depends = 'neomru.vim'
 # TODO settings
-
-[[plugins]]
-repo = 'Shougo/denite.nvim'
-on_cmd = 'Denite'
 
 [[plugins]]
 repo = 'Shougo/vimfiler.vim'
@@ -19,6 +19,24 @@ hook_source = '''
 call g:myconf.source_plugin_conf('vimfiler.vim')
 '''
 
+[[plugins]]
+repo = 'ryanoasis/vim-devicons'
+on_event = 'BufEnter'
+hook_source = '''
+"let g:webdevicons_enable_vimfiler = v:true
+
+"let g:WebDevIconsUnicodeDecorateFolderNodes = v:true
+"let g:DevIconsEnableFoldersOpenClose = v:true
+"let g:WebDevIconsUnicodeDecorateFolderNodesDefaultSymbol = ''
+"let g:DevIconsDefaultFolderOpenSymbol = ''
+
+" file-icons
+let g:WebDevIconsUnicodeDecorateFileNodesExtensionSymbols = {}
+let g:WebDevIconsUnicodeDecorateFileNodesExtensionSymbols['html'] = ''
+let g:WebDevIconsUnicodeDecorateFileNodesExtensionSymbols['css'] = ''
+let g:WebDevIconsUnicodeDecorateFileNodesExtensionSymbols['md'] = ''
+let g:WebDevIconsUnicodeDecorateFileNodesExtensionSymbols['txt'] = ''
+'''
 
 [[plugins]]
 repo = 'Shougo/vimshell.vim'
@@ -41,7 +59,7 @@ repo = 'ujihisa/vimshell-ssh'
 [[plugins]]
 repo = 'Shougo/neocomplcache.vim'
 depends = 'context_filetype.vim'
-if = "!has('nvim') && !has('lua')"
+if = '''!has('nvim') && !has('lua')'''
 on_event = 'InsertEnter'
 hook_source = '''
 let g:neocomplcache#enable_at_startup = 1
@@ -52,7 +70,7 @@ call g:myconf.source_plugin_conf('neocomplcache.vim')
 [[plugins]]
 repo = 'Shougo/neocomplete.vim'
 depends = 'context_filetype.vim'
-if = "!has('nvim') && has('lua')"
+if = '''!has('nvim') && has('lua')'''
 on_event = 'InsertEnter'
 hook_source = '''
 call g:myconf.source_plugin_conf('neocomplete.vim')
@@ -72,6 +90,7 @@ on_ft = 'snippet'
 hook_source = '''
 call g:myconf.source_plugin_conf('neosnippet.vim')
 '''
+
 
 
 
@@ -206,7 +225,7 @@ on_ft = 'ps1'
 
 [[plugins]]
 repo = 'osyo-manga/vim-marching'
-if = "!has('nvim')"
+if = '''!has('nvim')'''
 on_ft = ['c', 'cpp']
 
 [[plugins]]

@@ -1,6 +1,7 @@
 /.vim/bundle/*
 /.vim/dein/*
 *~
+*.bak
 /.config/*
 !/.config/nvim
 /oldvim

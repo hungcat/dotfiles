@@ -15,7 +15,8 @@ endtry
 if !has('nvim')
 
   " font
-  set guifont=Ricty\ Diminished:h11
+  "set guifont=Ricty\ Diminished:h11
+  set guifont=RictyDiminished\ NF:h11
   set ambiwidth=double    " 2バイト半角対策
   set visualbell t_vb=
   set guioptions=eg
@@ -24,7 +25,8 @@ else
 
   " font
   try
-    Guifont! Ricty Diminished:h11
+    "Guifont! Ricty Diminished:h11
+    Guifont! RictyDiminished\ NF:h11
   catch
     Guifont! Consolas:h11
   endtry

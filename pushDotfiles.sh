@@ -1,27 +1,31 @@
 #!/bin/sh
 
-. .tools/myfunctions
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+MYFUNCTIONS="$SCRIPT_DIR/.tools/myfunctions"
 
-readonly BEFORE_DIR=$(pwd)
+if [ ! -f "$MYFUNCTIONS" ]; then
+	echo "Cannot find $MYFUNCTIONS" >&2
+	exit 1
+fi
+. "$MYFUNCTIONS"
 
-cd $HOME/dotfiles
+BEFORE_DIR=$(pwd)
 
-gitRemain
-if [ $? != 0 ]; then
+cd "$SCRIPT_DIR" || exit 1
+
+if gitRemain; then
+	echo "No update."
+else
 	git status
 	confirm "Commit and push these files?"
 	if [ $? = 0 ]; then
-		echo -n "Please input commit message : "
-		read msg
+		printf "Please input commit message : "
+		read -r msg
 
 		git add --all
 		git commit -m "$msg"
 		git push origin master
-		#echo "This is your message : $msg"
 	fi
-else
-	echo "No update."
 fi
 
-cd $BEFORE_DIR
-
+cd "$BEFORE_DIR" || exit 1

@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
 PROGNAME=`basename $0`
 VERSION="1.0"
