@@ -1,49 +1,42 @@
 #!/bin/sh
+# Install a package into $HOME/.local/stow and expose it with GNU Stow.
+# Usage: astow [PACKAGENAME] [configure options...]
+set -u
 
-# 自動的にstowするスクリプト
-# 1番目の引数はパッケージ名
-# 2番目以降はconfigureの引数になる
-
-if test $# -ge 1 ; then
+if [ $# -ge 1 ]; then
 	PACKAGENAME=$1
 	shift
 else
-	PACKAGENAME=$(basename `pwd`)
-	echo '$PACKAGENAME' = $PACKAGENAME [y/n] n:
-	read ans
-	test "$ans" != "y"  && exit
+	PACKAGENAME=$(basename "$(pwd)")
+	printf 'PACKAGENAME = %s [y/N]: ' "$PACKAGENAME"
+	read -r ans
+	case "$ans" in
+		y|Y) ;;
+		*) exit 1 ;;
+	esac
 fi
 
-if [ ! -d $HOME/.local/stow/ ] ; then
-	mkdir -p $HOME/.local/stow/
+STOW_DIR="$HOME/.local/stow"
+mkdir -p "$STOW_DIR" || exit 1
+
+echo "==== ./configure --prefix=$STOW_DIR/$PACKAGENAME $*"
+if ! ./configure --prefix="$STOW_DIR/$PACKAGENAME" "$@"; then
+	echo "Error: ./configure --prefix=$STOW_DIR/$PACKAGENAME failed" >&2
+	exit 1
 fi
 
-echo ====  ./configure --prefix=$HOME/.local/stow/$PACKAGENAME "$@"  =====================
-./configure --prefix=$HOME/.local/stow/$PACKAGENAME "$@"
-
-if test $? = 0; then
-	echo ==== make =======================================================
-	make
-	MAKEERROR=$?
-else
-	echo "Error : ./conifigure --prefix=$HOME/.local/stow/$PACKAGENAME $@"
-	exit
+echo "==== make"
+if ! make; then
+	echo "Error: make failed" >&2
+	exit 1
 fi
 
-if test $MAKEERROR = 0; then
-	echo ==== make install prefix=$HOME/.local/stow/"$PACKAGENAME" =====================
-	make install prefix=$HOME/.local/stow/"$PACKAGENAME"
-	MAKEERROR=$?
-else
-	echo "ERROR : make"
-	exit
+echo "==== make install prefix=$STOW_DIR/$PACKAGENAME"
+if ! make install prefix="$STOW_DIR/$PACKAGENAME"; then
+	echo "Error: make install failed" >&2
+	exit 1
 fi
 
-if test $MAKEERROR = 0; then
-	echo ==== stow $PACKAGENAME ==========================================
-	cd $HOME/.local/stow
-	stow $PACKAGENAME
-else
-	echo "ERROR : make install prefix=$HOME/.local/stow/$PACKAGENAME"
-	exit
-fi
+echo "==== stow $PACKAGENAME"
+cd "$STOW_DIR" || exit 1
+stow "$PACKAGENAME"

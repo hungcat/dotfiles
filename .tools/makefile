@@ -1,9 +1,19 @@
+### C++11 Makefile template for small projects ###
+# Copy this file into a project directory and edit settings as needed.
+# It compiles src/*.cpp into obj/*.o and links bin/<directory-name>.
+# Usage:
+#   make              build the target
+#   make run [args]   build and run the target with optional arguments
+#   make clean        remove objects, dependency files, and the target
+# Requires g++ and links against $HOME/.local/include and $HOME/.local/lib.
+
 ### settings for compiling ###
 CC      = g++
-CFLAGS  = -g -MMD -MP -O2 -std=c++11 -Wall -Wextra -Winit-self -Wno-unused-parameter -Wfloat-equal -wsign-compare
+CFLAGS  = -g -MMD -MP -O2 -std=c++11 -Wall -Wextra -Winit-self -Wno-unused-parameter -Wfloat-equal -Wsign-compare
 LDFLAGS = -L${HOME}/.local/lib
 LIBS    = -lntl -lm -lgmp
-INCLUDE = -I${HOME}/.local/include #-I ./include
+# Add project-specific include directories here if needed.
+INCLUDE = -I${HOME}/.local/include
 
 ### settings for target files ###
 TARGET  = ./bin/$(shell basename `readlink -f .`)

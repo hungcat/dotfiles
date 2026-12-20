@@ -1,75 +1,108 @@
 #!/usr/bin/env bash
+# Convert files matching glob patterns from one encoding to another.
+# Defaults: SJIS -> UTF8. Each file is converted via a temporary file and is
+# left unchanged if conversion fails.
+# Usage: iconvAll.sh [OPTIONS] PATTERN [PATTERN...]
+#        iconvAll.sh --help
+set -u
 
-PROGNAME=`basename $0`
-VERSION="1.0"
+PROGNAME=$(basename "$0")
 
-# default
+# Defaults
 FROMCODE='SJIS'
 TOCODE='UTF8'
 
 usage() {
-	echo "Usage: $PROGNAME [OPTIONS] REGEX"
-	echo "  This script is ~."
-	echo
-	echo "Options:"
-	echo "  -h, --help"
-	echo "  -f, --from-code CODE"
-	echo "  -t, --to-code   CODE"
-	echo
-	exit 1
+	cat <<EOF
+Usage: $PROGNAME [OPTIONS] PATTERN [PATTERN...]
+Convert files matching PATTERN from FROMCODE to TOCODE with iconv.
+
+Options:
+  -h, --help             Show this help and exit
+  -f, --from-code CODE   Source encoding (default: SJIS)
+  -t, --to-code CODE     Destination encoding (default: UTF8)
+EOF
 }
 
-for OPT in "$@"
-do
-	case "$OPT" in
-		'-h'|'--help' )
+while [ $# -gt 0 ]; do
+	case "$1" in
+		-h|--help)
 			usage
-			exit 1
+			exit 0
 			;;
-		'-f'|'--from-code' )
-			if [[ -z "$2" ]] || [[ "$2" =~ ^-+ ]]; then
-				echo "$PROGNAME: option requires an argument -- $1" 1>&2
+		-f|--from-code)
+			if [ $# -lt 2 ]; then
+				echo "$PROGNAME: option requires an argument -- $1" >&2
 				exit 1
 			fi
 			FROMCODE=$2
 			shift 2
 			;;
-		'-t'|'--to-code' )
-			if [[ -z "$2" ]] || [[ "$2" =~ ^-+ ]]; then
-				echo "$PROGNAME: option requires an argument -- $1" 1>&2
+		--from-code=*)
+			FROMCODE=${1#*=}
+			shift
+			;;
+		-t|--to-code)
+			if [ $# -lt 2 ]; then
+				echo "$PROGNAME: option requires an argument -- $1" >&2
 				exit 1
 			fi
 			TOCODE=$2
 			shift 2
 			;;
-		-*)
-			echo "$PROGNAME: illegal option -- '$(echo $1 | sed 's/^-*//')'" 1>&2
+		--to-code=*)
+			TOCODE=${1#*=}
+			shift
+			;;
+		--)
+			shift
+			break
+			;;
+		-?*)
+			echo "$PROGNAME: illegal option -- $1" >&2
+			usage >&2
 			exit 1
 			;;
 		*)
-			if [[ ! -z "$1" ]] && [[ ! "$1" =~ ^-+ ]]; then
-				#param=( ${param[@]} "$1" )
-				#param+=( "$1" )
-				regex="$1"
-				shift 1
-			fi
+			break
 			;;
 	esac
 done
 
-if [ -z $regex ]; then
-	echo "$PROGNAME: too few arguments" 1>&2
-	echo "Try '$PROGNAME --help' for more information." 1>&2
+if [ $# -eq 0 ]; then
+	echo "$PROGNAME: too few arguments" >&2
+	echo "Try '$PROGNAME --help' for more information." >&2
 	exit 1
 fi
 
-
-
-#複数ファイルを変換する例
-for f in `ls $regex`
-do
-	if iconv -f $FROMCODE -t $TOCODE < $f > ${f}.tmp; then
-		mv ${f}.tmp $f
+files=()
+for pattern in "$@"; do
+	if [ -f "$pattern" ]; then
+		files+=("$pattern")
+	else
+		while IFS= read -r match; do
+			if [ -n "$match" ]; then
+				files+=("$match")
+			fi
+		done < <(compgen -G "$pattern" || true)
 	fi
 done
 
+if [ ${#files[@]} -eq 0 ]; then
+	echo "$PROGNAME: no files matched" >&2
+	exit 1
+fi
+
+status=0
+for f in "${files[@]}"; do
+	tmp="${f}.tmp.$$"
+	if iconv -f "$FROMCODE" -t "$TOCODE" < "$f" > "$tmp" && mv -- "$tmp" "$f"; then
+		echo "Converted: $f"
+	else
+		rm -f -- "$tmp"
+		echo "$PROGNAME: failed to convert: $f" >&2
+		status=1
+	fi
+done
+
+exit "$status"
