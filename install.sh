@@ -1,4 +1,9 @@
 #!/bin/sh
+# Install dotfiles on Unix-like systems by creating symbolic links in $HOME.
+# - Links top-level dotfiles, except Git metadata and .config itself.
+# - Links entries under .config (for example nvim) individually.
+# - Existing symlinks are replaced; other files require confirmation.
+# Usage: sh ./install.sh
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 DOTFILES_DIR=$SCRIPT_DIR
