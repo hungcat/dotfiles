@@ -1,3 +1,5 @@
+" Load dein.vim plugin definitions, save state, and install missing plugins.
+" Runs on Vim/Neovim startup when dein.vim is available.
 
 let s:dein_path = g:myconf.cache . '/dein'
 let s:here = expand('<sfile>:p')
@@ -7,7 +9,7 @@ let s:toml = fnamemodify(s:here, ':h') . '/dein.conf'
 function! g:myconf.source_plugin_conf(path) abort
   let s:filepath = s:toml . '/plugins/' . a:path
   if filereadable(s:filepath)
-    execute 'source ' . s:filepath
+    execute 'source' fnameescape(s:filepath)
   endif
 endfunction
 
@@ -42,7 +44,7 @@ call dein#disable('neobundle.vim')
 call dein#end()
 call dein#save_state()
 
-if !has('vim_starting') && dein#check_install()
+if has('vim_starting') && dein#check_install()
   call dein#install()
 endif
 

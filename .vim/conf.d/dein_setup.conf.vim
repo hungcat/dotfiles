@@ -27,7 +27,10 @@ function! s:install_dein(dein_dir) abort
     endif
 
     " git clone
-    execute '!git clone https://github.com/Shougo/dein.vim' a:dein_dir
+    let l:output = system('git clone https://github.com/Shougo/dein.vim ' . shellescape(a:dein_dir))
+    if v:shell_error
+      echo l:output
+    endif
 
   endif
 endfunction

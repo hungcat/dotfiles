@@ -44,7 +44,7 @@ repo = 'szw/vim-tags'
 [[plugins]]
 repo = 'tpope/vim-fugitive'
 hook_add = '''
-call g:myconf.source_plugin_conf('vim-fugitive')
+call g:myconf.source_plugin_conf('vim-fugitive.vim')
 '''
 
 
