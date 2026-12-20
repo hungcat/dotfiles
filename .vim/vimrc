@@ -1,4 +1,5 @@
-" vimrc
+" Main Vim configuration shared by Vim and Neovim.
+" Sources conf.d/*.vim settings and loads plugins through dein.vim.
 
 if &compatible
   set nocompatible
@@ -28,10 +29,10 @@ call s:source_conf('dein.conf.vim')
 if !has('vim_starting')
   call dein#call_hook('source')
   call dein#call_hook('post_source')
-
-  syntax enable
-  filetype plugin indent on
 endif
+
+syntax enable
+filetype plugin indent on
 
 " general
 call s:source_conf('view.conf.vim')
@@ -42,6 +43,9 @@ call s:source_conf('commands.conf.vim')
 " neovim
 if has('nvim')
   call s:source_conf('neovim.conf.vim')
+endif
+if exists('g:neovide')
+  call s:source_conf('neovide.conf.vim')
 endif
 if g:myconf.isWin
     set noundofile
