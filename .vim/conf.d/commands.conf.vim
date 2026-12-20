@@ -1,4 +1,7 @@
 
+" Custom commands.
+" Rsp/Ev/Rv open files or reload $MYVIMRC; E/W/WQ use sudo.vim's sudo: URL.
+
 " my commands
 " ----------------------
 

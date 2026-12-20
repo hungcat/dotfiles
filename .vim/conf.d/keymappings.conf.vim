@@ -1,4 +1,8 @@
 
+" Core key mappings.
+" Moving: j/k display lines, H/J/K/L line/paragraph movement, m matching pairs.
+" Window/tab/buffer: s-prefixed mappings, with sf for vimfiler and s] for Tagbar.
+
 " moving
 
 " normal mode
@@ -52,7 +56,7 @@ nnoremap sr <C-w>r
 nnoremap sn gt
 nnoremap sp gT
 " window最大化
-nnoremap so <C-w>_<C-w>|
+nnoremap so <C-w>_<C-w><Bar>
 " window均等化
 nnoremap sO <C-w>=
 nnoremap s= <C-w>=
