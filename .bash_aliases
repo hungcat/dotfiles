@@ -24,7 +24,7 @@ alias vibashp="vim $HOME/.bash_profile"
 #alias vivim="vim $HOME/.vimrc"
 alias vivim="vim $HOME/.vim/vimrc"
 alias videin="vim $HOME/.vim/conf.d/dein.conf.vim"
-alias vfiler="vim +VimFiler"
+alias vfiler="vim +'Fern .'"
 
 # git aliases
 alias gst='git status'

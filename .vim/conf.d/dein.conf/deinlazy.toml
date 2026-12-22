@@ -1,103 +1,24 @@
-
-
+# Vim 専用: LSP クライアントと非同期補完 (Neovim は nvim_deinlazy.toml)
 [[plugins]]
-repo = 'Shougo/denite.nvim'
-on_cmd = 'Denite'
-
-
-[[plugins]]
-repo = 'Shougo/unite.vim'
-depends = 'neomru.vim'
-# TODO settings
-
-[[plugins]]
-repo = 'Shougo/vimfiler.vim'
-depends = 'unite.vim'
-on_event = 'BufEnter'
+repo = 'prabirshrestha/vim-lsp'
+if = '''!has('nvim')'''
+on_event = ['BufReadPre', 'BufNewFile', 'InsertEnter']
 hook_source = '''
-call g:myconf.source_plugin_conf('vimfiler.vim')
+call g:myconf.source_plugin_conf('vim-lsp.vim')
 '''
 
 [[plugins]]
-repo = 'ryanoasis/vim-devicons'
-on_event = 'BufEnter'
+repo = 'prabirshrestha/asyncomplete.vim'
+if = '''!has('nvim')'''
+on_event = ['BufReadPre', 'BufNewFile', 'InsertEnter']
 hook_source = '''
-"let g:webdevicons_enable_vimfiler = v:true
-
-"let g:WebDevIconsUnicodeDecorateFolderNodes = v:true
-"let g:DevIconsEnableFoldersOpenClose = v:true
-"let g:WebDevIconsUnicodeDecorateFolderNodesDefaultSymbol = ''
-"let g:DevIconsDefaultFolderOpenSymbol = ''
-
-" file-icons
-let g:WebDevIconsUnicodeDecorateFileNodesExtensionSymbols = {}
-let g:WebDevIconsUnicodeDecorateFileNodesExtensionSymbols['html'] = ''
-let g:WebDevIconsUnicodeDecorateFileNodesExtensionSymbols['css'] = ''
-let g:WebDevIconsUnicodeDecorateFileNodesExtensionSymbols['md'] = ''
-let g:WebDevIconsUnicodeDecorateFileNodesExtensionSymbols['txt'] = ''
+call g:myconf.source_plugin_conf('asyncomplete.vim')
 '''
 
 [[plugins]]
-repo = 'Shougo/vimshell.vim'
-on_map = {n = '<Plug>'}
-on_if = "!has('nvim')"
-hook_add = 'nmap [Space]s  <Plug>(vimshell_switch)'
-
-[[plugins]]
-repo = 'ujihisa/vimshell-ssh'
-
-
-
-
-
-
-[[plugins]]
-repo = 'Shougo/neocomplcache.vim'
-depends = 'context_filetype.vim'
-if = '''!has('nvim') && !has('lua')'''
-on_event = 'InsertEnter'
-hook_source = '''
-let g:neocomplcache#enable_at_startup = 1
-call g:myconf.source_plugin_conf('neocomplcache.vim')
-"  source ~/.vim/rc/plugins/neocomplcache.rc.vim
-'''
-
-[[plugins]]
-repo = 'Shougo/neocomplete.vim'
-depends = 'context_filetype.vim'
-if = '''!has('nvim') && has('lua')'''
-on_event = 'InsertEnter'
-hook_source = '''
-call g:myconf.source_plugin_conf('neocomplete.vim')
-'''
-
-[[plugins]]
-repo = 'Shougo/neoinclude.vim'
-on_if = 1
-
-
-
-[[plugins]]
-repo = 'Shougo/neosnippet.vim'
-depends = ['neosnippet-snippets', 'context_filetype.vim']
-on_event = 'InsertCharPre'
-on_ft = 'snippet'
-hook_source = '''
-call g:myconf.source_plugin_conf('neosnippet.vim')
-'''
-
-
-
-
-
-[[plugins]] # カーソル位置のコンテキストに合わせてftを切り替える
-repo = 'osyo-manga/vim-precious'
-depends = ['context_filetype.vim']
-on_event = 'BufEnter'
-
-
-
-
+repo = 'prabirshrestha/asyncomplete-lsp.vim'
+if = '''!has('nvim')'''
+on_event = ['BufReadPre', 'BufNewFile', 'InsertEnter']
 
 [[plugins]]
 repo = 'cohama/lexima.vim'
@@ -114,20 +35,14 @@ call g:myconf.source_plugin_conf('vim-quickrun.vim')
 '''
 
 [[plugins]]
-repo = 'scrooloose/syntastic'
-on_event = ['InsertEnter', 'BufWrite']
+repo = 'dense-analysis/ale'
+on_event = ['BufEnter', 'BufWrite']
 hook_source = '''
-call g:myconf.source_plugin_conf('syntastic.vim')
+call g:myconf.source_plugin_conf('ale.vim')
 '''
 
-# set paste and nopaste automatically
 [[plugins]]
-repo = 'ConradIrwin/vim-bracketed-paste'
-on_event = 'InsertEnter'
-
-
-[[plugins]]
-repo = 'majutsushi/tagbar'
+repo = 'preservim/tagbar'
 on_event = 'BufEnter'
 hook_source = '''
 call g:myconf.source_plugin_conf('tagbar.vim')
@@ -141,113 +56,18 @@ hook_source = '''
 call g:myconf.source_plugin_conf('vim-submode.vim')
 '''
 
-
-
-
-
-
-
-
-[[plugins]]
-repo = 'othree/html5.vim'
-on_ft = 'html'
-
-[[plugins]]
-repo = 'hail2u/vim-css3-syntax'
-on_ft = 'css'
-
-[[plugins]]
-repo = 'jelera/vim-javascript-syntax'
-on_ft = 'javascript'
-
-# JS libraries syntax
-[[plugins]]
-repo = 'othree/javascript-libraries-syntax.vim'
-#on_ft = ['javascript', 'typescript']
-on_ft = ['javascript']
-hook_add = '''
-let g:used_javascript_libs = 'jquery'
-'''
-
-[[plugins]]
-repo = 'jason0x43/vim-js-indent'
-#on_ft = ['javascript', 'typescript']
-on_ft = ['javascript']
-hook_add = '''
-let g:js_indent_typescript = 1
-'''
-
-[[plugins]]
-repo = 'leafgarland/typescript-vim'
-on_ft = 'typescript'
-hook_add = '''
-"let g:typescript_indent_disable = 1
-'''
-
-[[plugins]]
-repo = 'Quramy/tsuquyomi'
-on_ft = 'typescript'
-
-[[plugins]] # toml syntax
-repo = 'cespare/vim-toml'
-on_ft = 'toml'
-
-[[plugins]] # cpp syntax
-repo = 'vim-jp/cpp-vim'
-on_ft = ['c', 'cpp']
-
-#[[plugins]] # nginx syntax
-#repo = 'evanmiller/nginx-vim-syntax'
-#on_ft = 'nginx'
-
-#[[plugins]] # tex syntax
-#repo = 'lervag/vimtex'
-#on_ft = 'tex'
-
-[[plugins]]
-repo = 'PProvost/vim-ps1'
-on_ft = 'ps1'
-
-
-
-
-
-
-
-
+# HTML / CSS / JS / TS / Rust / Java / C# の構文・インデントは
+# Vim 9.1+ / Neovim 0.11.3+ のランタイム構文と LSP を使う。
 
 # cpp
-
-[[plugins]]
-repo = 'osyo-manga/vim-marching'
-if = '''!has('nvim')'''
-on_ft = ['c', 'cpp']
-
 [[plugins]]
 repo = 'rhysd/vim-clang-format'
 on_ft = ['c', 'cpp']
+hook_source = '''
+call g:myconf.source_plugin_conf('vim-clang-format.vim')
+'''
 
-#[[plugins]]
-#repo = 'OmniSharp/omnisharp-vim'
-#on_ft = 'cs'
-#hook_post_update = '''
-#  if dein#util#_is_windows()
-#    let cmd = 'MSBuild.exe server/OmniSharp.sln /p:Platform="Any CPU'
-#  else
-#    let cmd = 'xbuild server/OmniSharp.sln'
-#  endif
-#  let g:dein#plugin.build = cmd
-#'''
-#hook_source = '''
-#let g:OmniSharp_selector_ui = 'unite'  " Use unite.vim
-#'''
-#
-#[[plugins]]
-#repo = 'OrangeT/vim-csharp'
-#on_ft = 'cs'
-
-
-# go
+# vim-go を維持し、補完・診断は gopls も併用
 [[plugins]]
 repo = 'fatih/vim-go'
 on_ft = 'go'
@@ -255,105 +75,18 @@ on_ft = 'go'
 # html
 [[plugins]]
 repo = 'mattn/emmet-vim'
-on_ft = 'html'
-
-# javascript
-
-
-
-
-# TeX
-[[plugins]]
-repo = 'vim-latex/vim-latex'
-on_ft = 'tex'
-on_cmd = 'RemoteOpen'
+on_ft = ['html', 'css']
 hook_source = '''
-let g:tex_conceal = ''
-let g:tex_flavor='latex'
-
-let g:Imap_UsePlaceHolders = 1
-let g:Imap_DeleteEmptyPlaceHolders = 1
-let g:Imap_StickyPlaceHolders = 0
-
-let g:Tex_DefaultTargetFormat = 'pdf'
-let g:Tex_MultipleCompileFormats='dvi,pdf'
-let g:Tex_FormatDependency_pdf = 'dvi,pdf'
-
-let g:Tex_CompileRule_dvi = 'uplatex -kanji=utf8 -no-guess-input-enc -synctex=1 -interaction=nonstopmode -file-line-error-style $*'
-let g:Tex_CompileRule_pdf = 'ptex2pdf -u -l -ot "-kanji=utf8 -no-guess-input-enc -synctex=1 -interaction=nonstopmode -file-line-error-style" $*'
-let g:Tex_BibtexFlavor = 'upbibtex'
-let g:Tex_MakeIndexFlavor = 'upmendex $*.idx'
-
-let g:Tex_ViewRuleComplete_pdf = ' start sumatrapdf -reuse-instance -inverse-search "\"' . $VIM . '\gvim.exe\" -n -c \":RemoteOpen +\%l \%f\"" $*.pdf'
-
-" 指定行数を無視有効化
-let g:Tex_IgnoreLevel = 9
-let g:Tex_IgnoredWarnings = 
-    \"Underfull\n".
-    \"Overfull\n".
-    \"specifier changed to\n".
-    \"You have requested\n".
-    \"Missing number, treated as zero.\n".
-    \"There were undefined references\n".
-    \"Citation %.%# undefined\n".
-    \"LaTeX Font Warning: Font shape `%s' undefined\n".
-    \"LaTeX Font Warning: Some font shapes were not available, defaults substituted."
-
+call g:myconf.source_plugin_conf('emmet-vim.vim')
 '''
 
-
-
-
-
-
-
-# dependence
-
-
-[[plugins]] # for neosnippet
-repo = 'Shougo/neosnippet-snippets'
-on_if = 1
-
-[[plugins]] # detect filetype in context
-repo = 'Shougo/context_filetype.vim'
-on_if = 1
-
-[[plugins]] # file history those of opened by vim
-repo = 'Shougo/neomru.vim'
-on_if = 1
-
-[[plugins]] # for tabpage buffer
-repo = 'Shougo/tabpagebuffer.vim'
-on_if = 1
-
-#[[plugins]]
-#repo = 'nsf/gocode'
-#on_ft = 'go'
-#hook_source = '''
-#  if has('nvim')
-#    let path = 'nvim'
-#  else
-#    let path = 'vim'
-#  endif
-#  let g:dein#plugin.rtp = path
-#'''
-
-
-
-# mario
+# TeX
+# VimTeX の最新版は Vim 9.2 / Neovim 0.12.4 以降が必要なため、
+# Vim 9.1.16 / Neovim 0.10 以降に対応する v2.18 に固定する。
 [[plugins]]
-repo = 'rbtnn/mario.vim'
-depends = 'game_engine.vim'
-on_cmd = 'Mario'
-
-[[plugins]] # for mario
-repo = 'rbtnn/game_engine.vim'
-on_if = 1
-
-
-
-
-
-
-
-
+repo = 'lervag/vimtex'
+rev = 'v2.18'
+on_ft = 'tex'
+hook_source = '''
+call g:myconf.source_plugin_conf('vimtex.vim')
+'''

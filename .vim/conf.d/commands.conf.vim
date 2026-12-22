@@ -1,6 +1,6 @@
 
 " Custom commands.
-" Rsp/Ev/Rv open files or reload $MYVIMRC; E/W/WQ use sudo.vim's sudo: URL.
+" Rsp/Ev/Rv open files or reload $MYVIMRC; E/W/WQ use suda.vim (Unix only).
 
 " my commands
 " ----------------------
@@ -11,6 +11,13 @@ if exists('$MYVIMRC') && $MYVIMRC != ""
   command! Rv source $MYVIMRC
 endif
 
-command! E e sudo:%
-command! W w sudo:%
-command! WQ wq sudo:%
+if has('unix')
+  function! s:SudaWriteAndQuit() abort
+    SudaWrite
+    quit
+  endfunction
+
+  command! E SudaRead
+  command! W SudaWrite
+  command! WQ call <SID>SudaWriteAndQuit()
+endif

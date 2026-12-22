@@ -1,7 +1,7 @@
 
 " Core key mappings.
 " Moving: j/k display lines, H/J/K/L line/paragraph movement, m matching pairs.
-" Window/tab/buffer: s-prefixed mappings, with sf for vimfiler and s] for Tagbar.
+" Window/tab/buffer: s-prefixed mappings, with sf for Fern and s] for Tagbar.
 
 " moving
 
@@ -65,17 +65,19 @@ nnoremap sN :<C-u>bn<CR>
 nnoremap sP :<C-u>bp<CR>
 " 新規タブ
 nnoremap st :<C-u>tabnew<CR>
+" ファイル管理 (Fern のドロワーをトグル)
+nnoremap <silent> sf :<C-u>Fern . -drawer -width=40 -toggle<CR>
 " タブ一覧
-nnoremap sT :<C-u>Unite tab<CR>
+nnoremap sT :<C-u>tabs<CR>
 " split/vsplit
 nnoremap ss :<C-u>sp<CR>
 nnoremap sv :<C-u>vs<CR>
 " quit
 nnoremap sq :<C-u>q<CR>
 nnoremap sQ :<C-u>bd<CR>
-" buffer list
-nnoremap sb :<C-u>Unite buffer_tab -buffer-name=file<CR>
-nnoremap sB :<C-u>Unite buffer -buffer-name=file<CR>
+" buffer list (fzf.vim)
+nnoremap sb :<C-u>Buffers<CR>
+nnoremap sB :<C-u>Buffers<CR>
 
 " Map for toggle
 nnoremap <silent> s] :TagbarToggle<CR>

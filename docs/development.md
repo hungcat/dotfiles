@@ -29,6 +29,9 @@ bash tests/run_tests.sh
   `deinlazy.toml`、Neovim 専用は `nvim_deinlazy.toml` に追加します。
 - プラグイン個別の設定は `.vim/conf.d/dein.conf/plugins/` に置き、TOML の
   `hook_add` または `hook_source` から `g:myconf.source_plugin_conf('ファイル名')` で読み込みます。
+  TOML に参照のない設定ファイルはテストで検出されます。
+- 外部ツール（LSP サーバーやリンターなど）を追加・変更したときは、
+  [`docs/external-tools.md`](external-tools.md) に理由・代替手段・管理方法を記録します。
 - Bash のエイリアスは `.bash_aliases`、環境変数などは `.bash_profile` に記述します。
 - `.gitattributes` でシェルスクリプトを LF、`.bat` を CRLF に固定しています。
 - `.gitignore` は `.vim/dein`・`.vim/bundle`・`.config/*`（`.config/nvim` を除く）などを無視します。

@@ -3,12 +3,20 @@
 ## 必要なもの
 
 - Git、Bash（`.bashrc` やシェルスクリプトの利用時）
-- Vim 8.2 以降または Neovim 0.8 以降（dein.vim の要件）
+- Vim 9.1 以降または Neovim 0.11.3 以降（dein.vim と各プラグインの要件）
 - プラグイン導入時のネットワーク接続
-- Vim（Neovim 以外）で `vimproc.vim` をビルドする場合は `make` と C コンパイラ
+- `fzf`（`sb` / `sB` のバッファ一覧で使用。未導入でも起動は可能）
+- `ctags`（Tagbar とタグの自動更新で使用。Exuberant Ctags または Universal Ctags）
+- `clang-format`（C/C++ の `cf` 整形で使用）
+- Unix 系で `sudo`（`E` / `W` / `WQ` で使用。未導入でも起動は可能）
+- 言語サーバー（LSP 補完・診断。未導入でもエディタは起動する。導入先は下表）
+  - `clangd`（C/C++）、`gopls`（Go）、`typescript-language-server` と Node.js（JS/TS）、
+    `pyright-langserver` と Node.js（Python）、`rust-analyzer`（Rust）、
+    `jdtls`（Java）、`csharp-ls`（C#）
 - `.tools/iconvAll.sh` を使う場合は `iconv`
 - GUI でフォント設定を活かす場合は PlemolJP Console NF（未設定時は Noto Sans JP / Consolas などにフォールバック）
 - テスト実行時は Bash・Git・標準的な Unix コマンド（`iconv` と Python 3.11 以降は任意）
+- 外部ツールの導入・更新・削除は [外部ツール管理](external-tools.md) を参照
 
 ## インストール
 
@@ -80,6 +88,27 @@ cd ~/dotfiles
 
 `neoupdate.sh` は `PATH` にある `vim`（なければ `nvim`）を使い、ヘッドレスで
 `dein#update()` を実行します。事前に Vim の設定が読み込める状態にしてください。
+VimTeX は Vim 9.1 対応のため `deinlazy.toml` で `v2.18` に固定しています
+（最新版は Vim 9.2 / Neovim 0.12.4 以降が必要です）。
+
+### 使わなくなったプラグインのキャッシュ削除
+
+TOML から削除したプラグインのリポジトリは、dein.vim のキャッシュに残ります。
+不要であれば `~/.cache/dein/repos/github.com/<owner>/<repo>` を手動で削除してください
+（`XDG_CACHE_HOME` を設定している場合は `$XDG_CACHE_HOME/dein/repos/github.com/...`）。
+
+```sh
+# Unix 系の例: 削除したプラグインのキャッシュを消す
+rm -rf ~/.cache/dein/repos/github.com/<owner>/<repo>
+```
+
+```powershell
+# Windows (PowerShell) の例
+Remove-Item -Recurse -Force "$HOME\.cache\dein\repos\github.com\<owner>\<repo>"
+```
+
+削除前に Vim / Neovim を終了し、TOML にそのプラグインの定義が残っていないことを
+確認してください。
 
 ### dotfiles の更新と push
 

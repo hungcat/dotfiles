@@ -34,17 +34,18 @@ if has('nvim')
 endif
 " call dein#load_toml(s:toml . '/deinft.toml')
 
-if dein#tap('deoplete.nvim') && has('nvim')
-  call dein#disable('neocomplete.vim')
-  call dein#disable('neocomplcache.vim')
-endif
 call dein#disable('neobundle.vim')
 "call dein#disable('neopairs.vim')
 
 call dein#end()
-call dein#save_state()
 
 if has('vim_starting') && dein#check_install()
+  call dein#save_state()
   call dein#install()
+else
+  " Rebuild the merged runtimepath whenever dein rebuilds its state from
+  " edited dein.conf.vim or TOML files, so stale merged plugins are replaced.
+  call dein#recache_runtimepath()
+  call dein#save_state()
 endif
 

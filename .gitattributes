@@ -11,6 +11,7 @@
 .gitignore text eol=lf
 .gitconfig text eol=lf
 .ctags text eol=lf
+.latexmkrc text eol=lf
 .editorconfig text eol=lf
 Makefile text eol=lf
 .tools/myfunctions text eol=lf

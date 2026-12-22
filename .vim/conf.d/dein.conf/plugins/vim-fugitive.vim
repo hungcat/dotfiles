@@ -1,11 +1,10 @@
-" Keep legacy commands (Gstatus, Gcommit, Gblame, Gdiff, Gmerge, ...).
-let g:fugitive_legacy_commands = 1
+" Fugitive mappings using :Git commands (no legacy commands required).
 
 nnoremap [fugitive]  <Nop>
 nmap <space>g [fugitive]
-nnoremap <silent> [fugitive]s :Gstatus<CR><C-w>T
-nnoremap <silent> [fugitive]a :Gwrite<CR>
-nnoremap <silent> [fugitive]c :Gcommit -v<CR>
-nnoremap <silent> [fugitive]b :Gblame<CR>
-nnoremap <silent> [fugitive]d :Gdiff<CR>
-nnoremap <silent> [fugitive]m :Gmerge<CR>
+nnoremap <silent> [fugitive]s :Git<CR><C-w>T
+nnoremap <silent> [fugitive]a :Git add %<CR>
+nnoremap <silent> [fugitive]c :Git commit -v<CR>
+nnoremap <silent> [fugitive]b :Git blame<CR>
+nnoremap <silent> [fugitive]d :Git diff<CR>
+nnoremap <silent> [fugitive]m :Git merge<CR>

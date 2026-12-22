@@ -3,13 +3,6 @@ repo = 'Shougo/dein.vim'
 
 
 [[plugins]]
-repo = 'Shougo/vimproc.vim'
-if = '''!has('nvim')'''
-build = 'make'
-
-
-
-[[plugins]]
 repo = 'w0ng/vim-hybrid'
 hook_add = '''
   set background=dark
@@ -18,24 +11,25 @@ hook_add = '''
   au MyAutoCmd VimEnter * nested try | colorscheme hybrid | catch | endtry
 '''
 
-# sudo.vim
-# usage:
-# vim sudo:hoge		sudo権限でhogeを編集
-# :w sudo:%			sudo権限でwrite
-# :w sudo:piyo		sudo権限でpiyoに保存
-# :e sudo:%			sudo権限で開き直す
+# suda.vim (Unix 系で sudo 読み書き。E/W/WQ は commands.conf.vim)
 [[plugins]]
-repo = 'vim-scripts/sudo.vim'
+repo = 'lambdalisue/suda.vim'
 
 
 
 # プロジェクトのrootディレクトリを探す子
 [[plugins]]
 repo = 'airblade/vim-rooter'
+hook_add = '''
+call g:myconf.source_plugin_conf('vim-rooter.vim')
+'''
 
 # tags自動更新
 [[plugins]]
-repo = 'szw/vim-tags'
+repo = 'ludovicchabant/vim-gutentags'
+hook_add = '''
+call g:myconf.source_plugin_conf('vim-gutentags.vim')
+'''
 
 
 
@@ -46,6 +40,34 @@ repo = 'tpope/vim-fugitive'
 hook_add = '''
 call g:myconf.source_plugin_conf('vim-fugitive.vim')
 '''
+
+# ファイル管理
+[[plugins]]
+repo = 'lambdalisue/fern.vim'
+hook_add = '''
+call g:myconf.source_plugin_conf('fern.vim.vim')
+'''
+
+# 曖昧検索 (fzf 本体と fzf.vim)
+[[plugins]]
+repo = 'junegunn/fzf'
+
+[[plugins]]
+repo = 'junegunn/fzf.vim'
+depends = 'fzf'
+hook_add = '''
+call g:myconf.source_plugin_conf('fzf-vim.vim')
+'''
+
+# スニペット (Vim / Neovim 共通)
+[[plugins]]
+repo = 'hrsh7th/vim-vsnip'
+hook_add = '''
+call g:myconf.source_plugin_conf('vsnip.vim')
+'''
+
+[[plugins]]
+repo = 'hrsh7th/vim-vsnip-integ'
 
 
 

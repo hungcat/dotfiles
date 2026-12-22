@@ -22,7 +22,7 @@
 
 | キー | 動作 |
 | --- | --- |
-| `sf` | 左側に vimfiler を開く（幅30・`explorer`）。vimfiler 内でもう一度 `sf` を押すと閉じる |
+| `sf` | 左側に Fern のドロワーを開く（幅40）。もう一度 `sf` を押すとトグルで閉じる。Vim では `fern.vim`、バッファ一覧では `fzf` コマンドが必要 |
 | `sj` / `sk` / `sl` / `sh` | 下 / 上 / 右 / 左のウィンドウへ移動 |
 | `sw` | 次のウィンドウへ移動 |
 | `sJ` / `sK` / `sL` / `sH` | 現在のウィンドウを下 / 上 / 右 / 左へ移動（レイアウト変更） |
@@ -32,9 +32,9 @@
 | `s>` / `s<` / `s+` / `s-` | ウィンドウサイズ変更のサブモード開始（`>` / `<` / `+` / `-` で連続調整） |
 | `ss` / `sv` | 水平分割 / 垂直分割 |
 | `sq` / `sQ` | 現在のウィンドウを閉じる（`:q`） / 現在のバッファを閉じる（`:bd`） |
-| `st` / `sn` / `sp` / `sT` | 新規タブ / 次のタブ / 前のタブ / タブ一覧（Unite） |
+| `st` / `sn` / `sp` / `sT` | 新規タブ / 次のタブ / 前のタブ / タブ一覧（組み込み `:tabs`） |
 | `sN` / `sP` | 次のバッファ / 前のバッファ |
-| `sb` / `sB` | 現在のタブのバッファ一覧 / 全バッファ一覧（Unite） |
+| `sb` / `sB` | バッファ一覧（fzf.vim の `:Buffers`） |
 | `s]` | Tagbar をトグル |
 | `qq` | すべてのウィンドウを閉じて終了（`:qall`） |
 
@@ -45,13 +45,14 @@
 | `Rsp {file}` | 指定したファイルを右側に垂直分割で開く |
 | `Ev` | `$MYVIMRC` を右側に垂直分割で開く |
 | `Rv` | `$MYVIMRC` を再読み込みする |
-| `E` | `sudo:%` で現在のファイルを開く（sudo.vim） |
-| `W` | `sudo:%` で現在のファイルを保存する（sudo.vim） |
-| `WQ` | `sudo:%` で保存して終了する（sudo.vim） |
+| `E` | `:SudaRead` で現在のファイルを sudo 権限で開き直す（suda.vim） |
+| `W` | `:SudaWrite` で現在のファイルを sudo 権限で保存する（suda.vim） |
+| `WQ` | 現在のファイルを sudo 権限で保存して終了する（suda.vim） |
 
-`E` / `W` / `WQ` は `vim-scripts/sudo.vim` の `sudo:` URL を使うため、Unix 系の
-`sudo` が利用できる環境向けです。Windows では Windows の Sudo が無効な場合があり、
-そのままでは動作しません。
+`E` / `W` / `WQ` は `lambdalisue/suda.vim` の `SudaRead` / `SudaWrite` を使うため、
+Unix 系（`has('unix')`）でのみ定義されます。Windows では未定義です。
+`sudo` が利用できない環境では sudo が必要な読み書きだけが失敗します。
+また、`suda.vim` の `:SudaRead` / `:SudaWrite` を直接使うこともできます。
 
 ## プラグイン由来の主なキー
 
@@ -60,21 +61,49 @@
 | キー | 動作 |
 | --- | --- |
 | `\t`（`<leader>t`） | Tagbar をトグル |
-| `<Space>gs` | Fugitive: Git status を新しいタブで開く |
-| `<Space>ga` | Fugitive: 現在のファイルをステージ（`Gwrite`） |
-| `<Space>gc` | Fugitive: コミット（`Gcommit -v`） |
-| `<Space>gb` | Fugitive: blame（`Gblame`） |
-| `<Space>gd` | Fugitive: diff（`Gdiff`） |
-| `<Space>gm` | Fugitive: merge（`Gmerge`） |
+| `<Space>gs` | Fugitive: Git status を新しいタブで開く（`:Git`） |
+| `<Space>ga` | Fugitive: 現在のファイルをステージ（`:Git add %`） |
+| `<Space>gc` | Fugitive: コミット（`:Git commit -v`） |
+| `<Space>gb` | Fugitive: blame（`:Git blame`） |
+| `<Space>gd` | Fugitive: diff（`:Git diff`） |
+| `<Space>gm` | Fugitive: merge（`:Git merge`） |
 | `cf` | ClangFormat（ノーマル・ビジュアルモード。`clang-format` が必要） |
+| `<C-k>` | スニペットの展開・プレースホルダのジャンプ（`vim-vsnip`。挿入・選択モード） |
+| `<Tab>` / `<S-Tab>` | 補完候補の選択、候補がなければスニペットの次 / 前のプレースホルダへ移動 |
+| `<C-Space>` / `<C-e>` | 補完メニューの表示 / キャンセル（Neovim の `nvim-cmp`） |
 | `<C-c>` | quickrun 実行中ならセッションを停止。実行していなければ通常の Ctrl-C |
 
 ## 注意点
 
-- `s]` と `\t` の Tagbar は `ctags` が必要です。`ctags` がないと
-  「Exuberant ctags not found」と表示され、タグ一覧は生成されません。
-- Vim（Neovim 以外）で `sf` など vimfiler を使うと、`vimproc_win64.dll` が
-  未ビルドの場合に `:messages` へ vimproc の警告が出ます。vimfiler 自体は動作しますが、
-  警告を消すには `make` と C コンパイラを用意して vimproc をビルドしてください。
+- `s]` と `\t` の Tagbar は `ctags`（Exuberant Ctags または Universal Ctags）が必要です。
+  `ctags` がないと「Exuberant ctags not found」と表示され、タグ一覧は生成されません。
+  タグファイル `.tags` は `vim-gutentags` がプロジェクトルートで自動生成・更新します
+  （未導入の場合は自動生成されません）。
+- TeX は `vimtex` と `latexmk` を使います。`.latexmkrc` に `uplatex` + `dvipdfmx` の
+  設定があり、Windows で SumatraPDF が `PATH` にあればプレビューに使われます。
+  SumatraPDF の逆検索を使う場合は SumatraPDF の詳細設定に
+  `VimtexInverseSearch` を含むコマンドを登録してください
+  （[外部ツール管理](external-tools.md)）。
+- HTML/CSS/JavaScript/TypeScript と Rust/Java/C# の構文・インデントは
+  Vim 9.1+ / Neovim 0.11.3+ のランタイム構文と LSP を使います。旧構文プラグインは
+  削除済みです。C/C++ の整形は `vim-clang-format`（`cf`）、Go は `vim-go` を
+  維持し、どちらも LSP（`clangd` / `gopls`）と併用します。
+- `sb` / `sB` の `:Buffers`（fzf.vim）は外部コマンド `fzf` が必要です。
+  未導入の場合はエラーになるため、パッケージマネージャなどで導入してください
+  （詳細は [外部ツール管理](external-tools.md)）。
+- C/C++ / Go / Python の構文チェックは ALE が行います。チェックは保存時のみ実行され、
+  C/C++ は `gcc` / `g++`、Go は `go vet`（と導入時は `golangci-lint`）、
+  Python は `flake8`（導入時）を使います。未導入のチェッカーは実行されません。
+- 補完と LSP は、Neovim では `nvim-cmp` + `nvim-lspconfig`、Vim では
+  `asyncomplete.vim` + `vim-lsp` を使います。LSP サーバーは下表のとおりで、
+  PATH 上に実行ファイルがないサーバーは登録・起動されません。
+  - C/C++: `clangd`
+  - Go: `gopls`
+  - JavaScript / TypeScript: `typescript-language-server`
+  - Python: `pyright-langserver`
+  - Rust: `rust-analyzer`
+  - Java: `jdtls`
+  - C#: `csharp-ls`
+  - 言語サーバーの導入・更新・削除は [外部ツール管理](external-tools.md) を参照してください。
 
 [README に戻る](../README.md)
