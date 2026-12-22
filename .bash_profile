@@ -10,10 +10,10 @@ export TERM=xterm-256color
 # lessが便利に
 export LESS='-R -X -i -P ?f%f:(stdin).  ?lb%lb?L/%L..  [?eEOF:?pb%pb\%..]'
 # locales
-export LANG=en_US.UTF8                  # char code
-#export LANG=ja_JP.UTF8                  # char code
+export LANG=en_US.UTF-8                 # char code
+#export LANG=ja_JP.UTF-8                 # char code
 export LC_ALL=                          # char code
-#export LC_MESSAGES=ja_JP.UTF8          # char code
+#export LC_MESSAGES=ja_JP.UTF-8         # char code
 export OUTPUT_CHARSET=utf-8
 # GUIに指定されている場合はunsetすべき
 unset SSH_ASKPASS
@@ -34,7 +34,5 @@ export XDG_CONFIG_HOME=$HOME/.config
 if [ -f ~/.bashrc ] ; then
     source ~/.bashrc
 fi
-
-
 
 NODIST_BIN_DIR__=$(echo "$NODIST_PREFIX" | sed -e 's,\\,/,g')/bin; if [ -f "$NODIST_BIN_DIR__/nodist.sh" ]; then . "$NODIST_BIN_DIR__/nodist.sh"; fi; unset NODIST_BIN_DIR__;

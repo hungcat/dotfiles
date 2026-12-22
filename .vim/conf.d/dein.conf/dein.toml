@@ -1,13 +1,12 @@
 [[plugins]]
 repo = 'Shougo/dein.vim'
 
-
 [[plugins]]
 repo = 'w0ng/vim-hybrid'
 hook_add = '''
   set background=dark
   " colorscheme 設定は source 後に行う必要があるので VimEnter で行う。
-  " 但し Colorscheme イベントの発生が抑制されないよう nented を付ける。
+  " 但し Colorscheme イベントの発生が抑制されないよう nested を付ける。
   au MyAutoCmd VimEnter * nested try | colorscheme hybrid | catch | endtry
 '''
 
@@ -15,26 +14,21 @@ hook_add = '''
 [[plugins]]
 repo = 'lambdalisue/suda.vim'
 
-
-
-# プロジェクトのrootディレクトリを探す子
+# プロジェクトの root ディレクトリを探す
 [[plugins]]
 repo = 'airblade/vim-rooter'
 hook_add = '''
 call g:myconf.source_plugin_conf('vim-rooter.vim')
 '''
 
-# tags自動更新
+# tags 自動更新
 [[plugins]]
 repo = 'ludovicchabant/vim-gutentags'
 hook_add = '''
 call g:myconf.source_plugin_conf('vim-gutentags.vim')
 '''
 
-
-
-
-
+# Git 操作
 [[plugins]]
 repo = 'tpope/vim-fugitive'
 hook_add = '''
@@ -68,7 +62,3 @@ call g:myconf.source_plugin_conf('vsnip.vim')
 
 [[plugins]]
 repo = 'hrsh7th/vim-vsnip-integ'
-
-
-
-

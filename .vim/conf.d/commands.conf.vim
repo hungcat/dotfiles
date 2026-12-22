@@ -1,4 +1,3 @@
-
 " Custom commands.
 " Rsp/Ev/Rv open files or reload $MYVIMRC; E/W/WQ use suda.vim (Unix only).
 

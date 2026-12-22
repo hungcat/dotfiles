@@ -11,12 +11,10 @@ try
 catch
 	colorscheme default
 endtry
-"highlight LineNr ctermfg=darkgrey
 
 if !has('nvim')
 
   " font
-  "set guifont=PlemolJP\ Console\ NF:h11
   try
     set guifont=PlemolJP\ Console\ NF:h11
   catch
@@ -25,12 +23,12 @@ if !has('nvim')
   set ambiwidth=double    " 2バイト半角対策
   set visualbell t_vb=
   set guioptions=eg
+  set guioptions+=a
 
 else
 
   " font
   try
-    "set guifont=PlemolJP\ Console\ NF:h11
     set guifont=PlemolJP\ Console\ NF:h11
   catch
     set guifont=Consolas:h11
@@ -43,6 +41,3 @@ else
   set clipboard^=unnamedplus
 
 endif
-
-
-

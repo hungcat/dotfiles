@@ -13,16 +13,12 @@ function! g:myconf.source_plugin_conf(path) abort
   endif
 endfunction
 
-"if !exists("*dein#load_state")
 if !isdirectory(s:dein_path)
   finish
 endif
 if !dein#load_state(s:dein_path)
   finish
 endif
-"if g:myconf.isWin && has('nvim') && has('vim_starting')
-"  finish
-"endif
 
 call dein#begin(s:dein_path, [s:here]
       \ + split(glob(s:toml . '/*.toml'), '\n'))
@@ -32,10 +28,6 @@ call dein#load_toml(s:toml . '/deinlazy.toml', {'lazy' : 1})
 if has('nvim')
   call dein#load_toml(s:toml . '/nvim_deinlazy.toml', {})
 endif
-" call dein#load_toml(s:toml . '/deinft.toml')
-
-call dein#disable('neobundle.vim')
-"call dein#disable('neopairs.vim')
 
 call dein#end()
 
@@ -48,4 +40,3 @@ else
   call dein#recache_runtimepath()
   call dein#save_state()
 endif
-

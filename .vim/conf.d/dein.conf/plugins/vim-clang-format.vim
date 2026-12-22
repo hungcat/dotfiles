@@ -1,4 +1,4 @@
-
+" vim-clang-format settings
 let g:clang_format#style_options = {
       \ 'AccessModifierOffset' : -4,
       \ 'AllowShortIfStatementsOnASingleLine' : 'true',
@@ -10,4 +10,3 @@ let g:clang_format#style_options = {
 
 nnoremap cf :<C-u>ClangFormat<CR>
 vnoremap cf :ClangFormat<CR>
-

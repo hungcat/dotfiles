@@ -1,4 +1,3 @@
-
 " Core key mappings.
 " Moving: j/k display lines, H/J/K/L line/paragraph movement, m matching pairs.
 " Window/tab/buffer: s-prefixed mappings, with sf for Fern and s] for Tagbar.
@@ -31,11 +30,6 @@ inoremap HH <Esc>
 " matchpairs(対応する括弧への移動)をmキーに
 noremap m  %
 
-
-
-
-
-
 " window
 
 " まずはsを殺します
@@ -60,6 +54,7 @@ nnoremap so <C-w>_<C-w><Bar>
 " window均等化
 nnoremap sO <C-w>=
 nnoremap s= <C-w>=
+" windowサイズ調整は vim-submode の s> / s< / s+ / s- で行う
 " バッファの移動
 nnoremap sN :<C-u>bn<CR>
 nnoremap sP :<C-u>bp<CR>
@@ -82,22 +77,6 @@ nnoremap sB :<C-u>Buffers<CR>
 " Map for toggle
 nnoremap <silent> s] :TagbarToggle<CR>
 
-" plugins
-" 
-" [vim-submode]
-" ajust window
-" s>, s<, s+, s-
-"
-" [tagbar]
-" open tagbar
-" s]
-
-
-
-
-
-
-
 " misc
 
 " normal modeでも即改行
@@ -106,5 +85,3 @@ nnoremap <CR> A<CR><Esc>
 nnoremap == gg=G''
 " 全バッファ閉じる
 nnoremap qq :qall<CR>
-
-

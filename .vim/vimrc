@@ -6,18 +6,15 @@ if &compatible
 endif
 
 let s:current_dir = fnamemodify(expand('<sfile>'), ':h')
-function! s:source_conf(path) abort "{{{
+function! s:source_conf(path) abort
   execute 'source' fnameescape(s:current_dir . '/conf.d/' . a:path)
-endfunction "}}}
-
+endfunction
 
 " Set augroup.
 augroup MyAutoCmd
   autocmd!
 augroup END
 
-
-"if has('vim_starting')
 if !exists("g:myconf")
   call s:source_conf('init.conf.vim')
 endif
@@ -48,8 +45,7 @@ if exists('g:neovide')
   call s:source_conf('neovide.conf.vim')
 endif
 if g:myconf.isWin
-    set noundofile
+  set noundofile
 endif
 
 set secure
-

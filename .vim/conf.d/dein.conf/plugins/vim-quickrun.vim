@@ -1,4 +1,4 @@
-
+" vim-quickrun settings
 let g:quickrun_config = get(g:, 'quickrun_config', {})
 let g:quickrun_config._ = {
       \ 'outputter' : 'error',
@@ -26,6 +26,5 @@ let g:quickrun_config.go = {
       \ 'exec': '%c run %s',
       \ }
 
-" interrapt quickrun
+" Interrupt quickrun
 nnoremap <expr><silent> <C-c> quickrun#is_running() ? quickrun#sweep_sessions() : "\<C-c>"
-
