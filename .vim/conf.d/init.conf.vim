@@ -12,8 +12,25 @@ let g:myconf.isWin = has('win32') || has('win64')
 " Windows の設定
 if g:myconf.isWin
   " set shell=C:\WINDOWS\system32\cmd.exe
-  set runtimepath^=$HOME\.vim,$HOME\.vim\after
 endif
+
+" Make the shared .vim runtime files (filetype.vim, ftplugin/, after/)
+" available to both Vim and Neovim on all platforms. Unix Vim already includes
+" ~/.vim and ~/.vim/after, but Unix Neovim and Windows installations may not,
+" so add them when missing instead of duplicating runtimepath entries.
+let s:vim_dir = substitute(fnamemodify(expand('~/.vim'), ':p'), '\\', '/', 'g')
+let s:vim_dir = substitute(s:vim_dir, '/\+$', '', '')
+if !isdirectory(s:vim_dir)
+  let s:vim_dir = substitute(fnamemodify(expand('<sfile>'), ':p:h:h'), '\\', '/', 'g')
+endif
+let s:rtp = split(&runtimepath, ',')
+if index(s:rtp, s:vim_dir) < 0
+  call insert(s:rtp, s:vim_dir)
+endif
+if index(s:rtp, s:vim_dir . '/after') < 0
+  call add(s:rtp, s:vim_dir . '/after')
+endif
+let &runtimepath = join(s:rtp, ',')
 
 " Use English interface.
 language message C

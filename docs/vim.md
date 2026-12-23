@@ -105,5 +105,8 @@ Unix 系（`has('unix')`）でのみ定義されます。Windows では未定義
   - Java: `jdtls`
   - C#: `csharp-ls`
   - 言語サーバーの導入・更新・削除は [外部ツール管理](external-tools.md) を参照してください。
+  - 状態確認は Vim が `:LspStatus`、Neovim が `:checkhealth vim.lsp` を使います。
+    Neovim 0.13 以降は組み込みの `:lsp` コマンドがあるため、`nvim-lspconfig` は
+    `:LspInfo` を定義しません。
 
 [README に戻る](../README.md)

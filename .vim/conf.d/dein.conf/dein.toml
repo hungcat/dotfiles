@@ -45,6 +45,9 @@ call g:myconf.source_plugin_conf('fern.vim.vim')
 # 曖昧検索 (fzf 本体と fzf.vim)
 [[plugins]]
 repo = 'junegunn/fzf'
+# junegunn/fzf and junegunn/fzf.vim both ship plugin/fzf.vim.
+# Keep the core plugin unmerged so the two files do not overwrite each other.
+merged = false
 
 [[plugins]]
 repo = 'junegunn/fzf.vim'

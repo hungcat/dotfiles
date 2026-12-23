@@ -145,6 +145,8 @@ test_vim_config_files() {
 	check "dein setup avoids :! clone prompt" file_contains "$REPO_DIR/.vim/conf.d/dein_setup.conf.vim" "system('git clone https://github.com/Shougo/dein.vim ' . shellescape(a:dein_dir))"
 	check "filetype detection enabled at startup" grep -q '^filetype plugin indent on' "$REPO_DIR/.vim/vimrc"
 	check "syntax enabled at startup" grep -q '^syntax enable' "$REPO_DIR/.vim/vimrc"
+	check "init.conf adds shared .vim to runtimepath" file_contains "$REPO_DIR/.vim/conf.d/init.conf.vim" "call insert(s:rtp, s:vim_dir)"
+	check "init.conf adds .vim/after to runtimepath" file_contains "$REPO_DIR/.vim/conf.d/init.conf.vim" "call add(s:rtp, s:vim_dir . '/after')"
 	check "dein checks missing plugins on startup" file_contains "$REPO_DIR/.vim/conf.d/dein.conf.vim" "if has('vim_starting') && dein#check_install()"
 	check "dein recaches runtimepath after state rebuild" file_contains "$REPO_DIR/.vim/conf.d/dein.conf.vim" "call dein#recache_runtimepath()"
 	check "dein saves state after runtimepath recache" file_contains "$REPO_DIR/.vim/conf.d/dein.conf.vim" "call dein#save_state()"
@@ -173,9 +175,20 @@ test_vim_plugin_config() {
 	check "fern is registered in dein.toml" file_contains "$dein_toml" "repo = 'lambdalisue/fern.vim'"
 	check "fern config is wired from TOML" file_contains "$dein_toml" "source_plugin_conf('fern.vim.vim')"
 	check "fern config escapes ignore pattern dots" file_contains "$REPO_DIR/.vim/conf.d/dein.conf/plugins/fern.vim.vim" "let g:fern#default_exclude = '^\\%(\\.git\\|\\.DS_Store\\)\$'"
+	check "fern config overrides filepath conversion on Windows Neovim" file_contains "$REPO_DIR/.vim/conf.d/dein.conf/plugins/fern.vim.vim" "function! fern#fri#from#filepath(path) abort"
+	check "fern config normalizes Windows drive paths" file_contains "$REPO_DIR/.vim/conf.d/dein.conf/plugins/fern.vim.vim" "let path = substitute(a:path, '\\\\', '/', 'g')"
+	check "fern buffer unmaps s so global sf toggle works" file_contains "$REPO_DIR/.vim/conf.d/dein.conf/plugins/fern.vim.vim" "autocmd FileType fern silent! nunmap <buffer> s"
 	check "fzf.vim is registered in dein.toml" file_contains "$dein_toml" "repo = 'junegunn/fzf.vim'"
 	check "fzf.vim config is wired from TOML" file_contains "$dein_toml" "source_plugin_conf('fzf-vim.vim')"
 	check "fzf is registered in dein.toml" file_contains "$dein_toml" "repo = 'junegunn/fzf'"
+	check "fzf core disables dein merging to avoid plugin/fzf.vim collision" awk '
+		/repo = / { in_fzf = ($0 == "repo = '\''junegunn/fzf'\''") }
+		in_fzf && /^merged = false$/ { found = 1 }
+		/^\[\[plugins\]\]/ { in_fzf = 0 }
+		END { exit !found }
+	' "$dein_toml"
+	check "fzf.vim guards BufDelete remove for missing buffers" file_contains "$REPO_DIR/.vim/conf.d/dein.conf/plugins/fzf-vim.vim" "if exists('g:fzf#vim#buffers') && has_key(g:fzf#vim#buffers, a:bufnr)"
+	check "fzf.vim replaces its BufDelete autocmd safely" file_contains "$REPO_DIR/.vim/conf.d/dein.conf/plugins/fzf-vim.vim" "autocmd fzf_buffers BufDelete * call <SID>RemoveFzfBuffer(expand('<abuf>'))"
 	check "sf maps to Fern drawer" file_contains "$REPO_DIR/.vim/conf.d/keymappings.conf.vim" "Fern . -drawer -width=40 -toggle"
 	check "sb maps to fzf Buffers" file_contains "$REPO_DIR/.vim/conf.d/keymappings.conf.vim" "nnoremap sb :<C-u>Buffers<CR>"
 	check "vimfiler config is removed" test ! -e "$REPO_DIR/.vim/conf.d/dein.conf/plugins/vimfiler.vim"
@@ -223,6 +236,7 @@ test_vim_plugin_config() {
 	check "vim-gutentags config is wired from TOML" file_contains "$dein_toml" "source_plugin_conf('vim-gutentags.vim')"
 	check "vim-gutentags config exists" test -f "$REPO_DIR/.vim/conf.d/dein.conf/plugins/vim-gutentags.vim"
 	check "vim-gutentags preserves .tags tagfile" file_contains "$REPO_DIR/.vim/conf.d/dein.conf/plugins/vim-gutentags.vim" "let g:gutentags_ctags_tagfile = '.tags'"
+	check "vim-gutentags disables itself when ctags is missing" file_contains "$REPO_DIR/.vim/conf.d/dein.conf/plugins/vim-gutentags.vim" "let g:gutentags_enabled = executable(g:gutentags_ctags_executable) ? 1 : 0"
 	check "vim-tags plugin is removed" file_not_contains "$dein_toml" "szw/vim-tags"
 	check "vim-tags config is removed" test ! -e "$REPO_DIR/.vim/conf.d/dein.conf/plugins/vim-tags.vim"
 	check "tagbar uses preservim repository" file_contains "$REPO_DIR/.vim/conf.d/dein.conf/deinlazy.toml" "repo = 'preservim/tagbar'"

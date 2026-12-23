@@ -196,6 +196,27 @@
     `latexmk` が無いときはコンパイラを無効化するガードを追加し、`v:errmsg` が空であることを確認した。
   - VimTeX は Vim 9.1 対応のため `v2.18` に固定し、`nvim-lspconfig` は
     `vim.lsp.config` / `vim.lsp.enable` を使う構成へ更新した。
+  - 2026-12-23 に同種の不具合を再点検し、以下を修正した。
+    - `.vim` / `.vim/after` が WSL Neovim の `runtimepath` に入っておらず、
+      `filetype.vim`・`ftplugin/`・`after/ftplugin/` が読まれていなかったため、
+      `init.conf.vim` の Windows 専用設定を廃止し、Vim/Neovim・Windows/Unix 共通で
+      不足時に追加するよう統一した。
+    - `fzf.vim` の `BufDelete` 自動コマンドが Fern の一時バッファ削除時に E716 を
+      `v:errmsg` に残すため、未登録キーを削除しない安全な処理へ差し替えた。
+    - `vim-gutentags` は `ctags` 未導入時にエラーを出さないよう
+      `g:gutentags_enabled = 0` で無効化するガードを追加した
+      （VimTeX の `latexmk` 未導入時ガードと同様）。
+    - Fern の既定のバッファローカル `s` マッピング（選択項目を開く）が
+      グローバルの `s` プレフィックスマッピングと衝突し、Fern 内で `sf` を
+      押してもドロワーが閉じなかったため、`FileType fern` で `s` を解除し、
+      Fern 内でも `sf` でトグルできるようにした（開く操作は `o` / `l` / Enter）。
+    - `:LspInfo` は vim-lsp では提供されず（`:LspStatus`）、Neovim 0.13 では
+      組み込み `:lsp` により `nvim-lspconfig` のエイリアスが定義されない仕様と確認した。
+    - 4 環境（Windows Vim 9.2 / Neovim 0.13.0、WSL Vim 9.1.0016 / Neovim 0.13.0）で
+      12 言語の filetype、主要マッピング・コマンド、`sf`、`Rsp` / `Ev` / `Rv`、
+      遅延ロードを確認した。設定側の例外はなく、`v:errmsg` に残ったのは
+      Windows Vim の `Rv` でランタイム `ftplugin/java.vim` の `silent!` が記録する
+      E216 のみだった（Vim ランタイム側の挙動で、設定側のエラーではない）。
 - [x] 使わなくなったプラグインのキャッシュ削除手順を `docs/install.md` に追記した。
 
 ## 決定ログ
@@ -226,6 +247,10 @@
 | 2026-12-22 | 対応バージョン | Vim 9.1.16 以降 / Neovim 0.11.3 以降へ引き上げ |
 | 2026-12-22 | VimTeX | Vim 9.1 対応のため `v2.18` に固定（最新版は Vim 9.2 / Neovim 0.12.4 以降が必要） |
 | 2026-12-22 | Neovim LSP | `vim.lsp.config` / `vim.lsp.enable` を使用し、legacy `require('lspconfig')` を廃止 |
+| 2026-12-23 | 共通 runtimepath | `.vim` と `.vim/after` を Vim/Neovim・Windows/Unix 共通で runtimepath に含める |
+| 2026-12-23 | fzf.vim のバッファ削除 | `BufDelete` 自動コマンドを `has_key` ガード付きの安全な処理に差し替え |
+| 2026-12-23 | 未導入ツール時のガード | `ctags` 未導入時は `vim-gutentags` を無効化（`latexmk` の VimTeX ガードと同様） |
+| 2026-12-23 | Fern 内の `s` マッピング | Fern のバッファローカル `s` を解除し、`sf` を Fern 内でもトグル可能にする |
 
 ## 関連ドキュメント
 
